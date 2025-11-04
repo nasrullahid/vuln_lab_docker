@@ -1,0 +1,20 @@
+filebeat.inputs:
+  - type: log
+    enabled: true
+    paths:
+      - /var/log/apache2/*.log
+    fields:
+      service: apache
+    fields_under_root: true
+
+# Kirim langsung ke Logstash (ELK image menerima di 5044)
+output.logstash:
+  hosts: ["elk:5044"]
+
+logging.level: info
+logging.to_files: true
+logging.files:
+  path: /var/log/filebeat
+  name: filebeat
+  keepfiles: 7
+  permissions: 0644

@@ -1,4 +1,3 @@
-
 version: '3.8'
 services:
   db:
@@ -25,6 +24,7 @@ services:
       - "8080:80"
     volumes:
       - ./web/html:/var/www/html
+      - ./web/logs:/var/log/apache2        # <-- expose apache logs to host for Filebeat
     restart: unless-stopped
 
   phpmyadmin:
@@ -39,5 +39,32 @@ services:
     depends_on:
       - db
 
+  elk:
+    image: sebp/elk:761                     # single-container ELK image (easy for lab)
+    container_name: vuln_elk
+    restart: unless-stopped
+    ports:
+      - "5601:5601"    # Kibana
+      - "9200:9200"    # Elasticsearch
+      - "5044:5044"    # Logstash Beats input
+    environment:
+      - ES_HEAP_SIZE=512m
+      - LS_HEAP_SIZE=256m
+    volumes:
+      - elk_data:/var/lib/elasticsearch
+
+  filebeat:
+    image: docker.elastic.co/beats/filebeat:7.17.0
+    container_name: vuln_filebeat
+    user: root
+    depends_on:
+      - elk
+      - web
+    volumes:
+      - ./filebeat/filebeat.yml:/usr/share/filebeat/filebeat.yml:ro
+      - ./web/logs:/var/log/apache2:ro
+    restart: unless-stopped
+
 volumes:
   db_data:
+  elk_data:
