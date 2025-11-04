@@ -1,4 +1,3 @@
-
 <?php
 include('config.php');
 
@@ -17,7 +16,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   }
 }
 ?>
-<h2>Login (vulnerable)</h2>
+<h2>Login</h2>
 <form method="post">
   Username: <input type="text" name="username"><br>
   Password: <input type="password" name="password"><br>

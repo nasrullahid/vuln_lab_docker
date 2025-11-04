@@ -1,4 +1,3 @@
-
 <?php
 if (isset($_FILES['file'])) {
   $target_dir = "uploads/";
@@ -11,7 +10,7 @@ if (isset($_FILES['file'])) {
   }
 }
 ?>
-<h3>Upload File (no validation)</h3>
+<h3>Upload File</h3>
 <form method="POST" enctype="multipart/form-data">
   <input type="file" name="file"><br><br>
   <input type="submit" value="Upload">
