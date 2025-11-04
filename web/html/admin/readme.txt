@@ -1,0 +1,1 @@
+Admin folder - do not list in robots ideally. This is intentionally exposed for lab testing.
